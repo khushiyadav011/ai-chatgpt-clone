@@ -1,0 +1,959 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #212121;
+  color: #ececec;
+}
+
+/* ===== Layout: poori screen, sirf chat area scroll hoga ===== */
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  width: 290px;
+  min-width: 290px;
+  height: 100vh;
+  background: #171717;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.25s ease;
+}
+
+.sidebar.closed {
+  margin-left: -290px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 600;
+  padding: 12px;
+  margin: 0 0 18px;
+}
+
+.new-chat,
+.search-btn {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 8px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #eee;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.new-chat:hover,
+.search-btn:hover {
+  background: #292929;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
+
+.recent-title {
+  color: #999;
+  font-size: 12px;
+  margin: 20px 10px 10px;
+}
+
+.recent-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.recent-list {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  padding-right: 4px;
+}
+
+.recent-list:hover {
+  scrollbar-color: #6b6b6b transparent;
+}
+
+.recent-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.recent-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.recent-list::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.recent-list:hover::-webkit-scrollbar-thumb {
+  background: #6b6b6b;
+}
+
+.recent-list::-webkit-scrollbar-thumb:hover {
+  background: #8a8a8a;
+}
+
+.no-chats {
+  color: #777;
+  font-size: 13px;
+  padding: 0 10px;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  color: #ddd;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.recent-item:hover,
+.recent-item.active {
+  background: #292929;
+}
+
+.recent-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-actions {
+  display: none;
+  gap: 2px;
+}
+
+.recent-item:hover .recent-actions {
+  display: flex;
+}
+
+.recent-actions button {
+  background: transparent;
+  border: none;
+  color: #bbb;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 5px;
+}
+
+.recent-actions button:hover {
+  color: white;
+}
+
+.clear-all {
+  margin-top: 8px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  color: #ff7b7b;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.clear-all:hover {
+  background: #2a2020;
+}
+
+/* ===== Main area ===== */
+.main-area {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  height: 60px;
+  min-height: 60px;
+  padding: 0 20px;
+  border-bottom: 1px solid #333;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #212121;
+}
+
+.top-bar h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  color: #ddd;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ===== Chat area (yahi scroll hota hai) ===== */
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px 20px;
+}
+
+.chat-area::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-area::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+.chat-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ===== Welcome screen ===== */
+.welcome {
+  text-align: center;
+  margin-top: 100px;
+}
+
+.welcome h1 {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.welcome p {
+  color: #999;
+}
+
+.suggestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.suggestions button {
+  padding: 14px;
+  background: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  border-radius: 12px;
+  color: #ddd;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.suggestions button:hover {
+  background: #333;
+}
+
+/* ===== Messages ===== */
+.message {
+  margin-bottom: 24px;
+  line-height: 1.7;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.message.user {
+  background: #303030;
+  margin-left: auto;
+  width: fit-content;
+  max-width: 70%;
+  padding: 10px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+.edit-btn {
+  display: none;
+  position: absolute;
+  left: -62px;
+  top: 8px;
+  background: transparent;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.message.user:hover .edit-btn {
+  display: block;
+}
+
+.message.assistant {
+  max-width: 100%;
+}
+
+.message-label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+/* ===== Edit box ===== */
+.edit-box {
+  margin-left: auto;
+  width: 70%;
+  margin-bottom: 24px;
+  background: #303030;
+  padding: 12px;
+  border-radius: 16px;
+}
+
+.edit-box textarea {
+  width: 100%;
+  min-height: 70px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 14px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.edit-actions button {
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid #555;
+  background: transparent;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.edit-actions button.primary {
+  background: white;
+  color: black;
+  border-color: white;
+}
+
+/* ===== Markdown ===== */
+.markdown p {
+  margin: 0 0 12px;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 24px;
+  margin: 0 0 12px;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  margin: 18px 0 10px;
+}
+
+.markdown table {
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  display: block;
+  overflow-x: auto;
+}
+
+.markdown th,
+.markdown td {
+  border: 1px solid #444;
+  padding: 8px 12px;
+}
+
+.markdown blockquote {
+  border-left: 3px solid #555;
+  margin: 0 0 12px;
+  padding-left: 14px;
+  color: #bbb;
+}
+
+.markdown a {
+  color: #6cb6ff;
+}
+
+.inline-code {
+  background: #3a3a3a;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-family: Consolas, monospace;
+}
+
+/* ===== Code block ===== */
+.code-block {
+  background: #0d0d0d;
+  border-radius: 10px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 14px;
+  background: #2a2a2a;
+  font-size: 12px;
+  color: #bbb;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 14px;
+  overflow-x: auto;
+}
+
+.code-block code {
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #e6e6e6;
+}
+
+/* ===== Copy / Regenerate buttons ===== */
+.msg-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.copy-btn {
+  background: transparent;
+  border: none;
+  color: #999;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.copy-btn:hover {
+  background: #333;
+  color: white;
+}
+
+/* ===== Typing animation ===== */
+.typing {
+  display: flex;
+  gap: 5px;
+  padding: 8px 0;
+}
+
+.typing span {
+  width: 8px;
+  height: 8px;
+  background: #888;
+  border-radius: 50%;
+  animation: bounce 1.2s infinite;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+/* ===== Input area ===== */
+.input-area {
+  display: flex;
+  align-items: flex-end;
+  width: 90%;
+  max-width: 800px;
+  margin: 10px auto 0;
+  padding: 8px 10px;
+  background: #303030;
+  border: 1px solid #555;
+  border-radius: 25px;
+}
+
+.input-area textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 15px;
+  font-family: inherit;
+  resize: none;
+  max-height: 200px;
+  line-height: 1.5;
+}
+
+.input-area button {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: black;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.input-area button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.input-area .stop-btn {
+  font-size: 16px;
+}
+
+.footer-text {
+  text-align: center;
+  color: #888;
+  font-size: 11px;
+  margin: 8px 0 10px;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 700px) {
+  .sidebar {
+    position: absolute;
+    z-index: 20;
+    width: 240px;
+    min-width: 240px;
+  }
+
+  .sidebar.closed {
+    margin-left: -240px;
+  }
+
+  .message.user,
+  .edit-box {
+    max-width: 90%;
+    width: 90%;
+  }
+
+  .edit-btn {
+    display: none !important;
+  }
+
+  .suggestions {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome h1 {
+    font-size: 21px;
+  }
+}
+
+/* ===== Theme button ===== */
+.theme-btn {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid #555;
+  color: inherit;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* ===== Light theme ===== */
+[data-theme='light'] body {
+  background: #ffffff;
+  color: #222;
+}
+
+[data-theme='light'] .sidebar {
+  background: #f4f4f4;
+}
+
+[data-theme='light'] .new-chat,
+[data-theme='light'] .search-btn,
+[data-theme='light'] .recent-item,
+[data-theme='light'] .toggle-btn {
+  color: #222;
+}
+
+[data-theme='light'] .new-chat:hover,
+[data-theme='light'] .search-btn:hover,
+[data-theme='light'] .recent-item:hover,
+[data-theme='light'] .recent-item.active {
+  background: #e6e6e6;
+}
+
+[data-theme='light'] .search-input {
+  background: #fff;
+  border-color: #ccc;
+  color: #222;
+}
+
+[data-theme='light'] .recent-actions button {
+  color: #555;
+}
+
+[data-theme='light'] .top-bar {
+  background: #fff;
+  border-bottom-color: #ddd;
+}
+
+[data-theme='light'] .theme-btn {
+  border-color: #ccc;
+}
+
+[data-theme='light'] .message.user,
+[data-theme='light'] .edit-box {
+  background: #f0f0f0;
+}
+
+[data-theme='light'] .edit-box textarea {
+  color: #222;
+}
+
+[data-theme='light'] .edit-actions button {
+  color: #222;
+  border-color: #bbb;
+}
+
+[data-theme='light'] .edit-actions button.primary {
+  background: #222;
+  color: #fff;
+}
+
+[data-theme='light'] .suggestions button {
+  background: #f6f6f6;
+  border-color: #ddd;
+  color: #333;
+}
+
+[data-theme='light'] .suggestions button:hover {
+  background: #eaeaea;
+}
+
+[data-theme='light'] .input-area {
+  background: #f4f4f4;
+  border-color: #ccc;
+}
+
+[data-theme='light'] .input-area textarea {
+  color: #222;
+}
+
+[data-theme='light'] .input-area button {
+  background: #222;
+  color: #fff;
+}
+
+[data-theme='light'] .inline-code {
+  background: #eaeaea;
+}
+
+[data-theme='light'] .markdown th,
+[data-theme='light'] .markdown td {
+  border-color: #ccc;
+}
+
+[data-theme='light'] .copy-btn:hover {
+  background: #e6e6e6;
+  color: #000;
+}
+
+/* ===== Sidebar scroll fix (keep this at the end of the file) ===== */
+
+/* Sidebar itself should not scroll, only the chat list should */
+.sidebar {
+  overflow: hidden !important;
+}
+
+/* Chat list - this part scrolls */
+.recent-list {
+  flex: 1 !important;                              /* take all remaining space */
+  min-height: 0 !important;                        /* REQUIRED: scroll does not work without this */
+  overflow-y: scroll !important;                   /* scrollbar is always visible */
+  padding-right: 4px;
+  scrollbar-width: thin !important;                /* thin scrollbar */
+  scrollbar-color: #5a5a5a transparent !important; /* grey bar, transparent track */
+}
+
+/* ===== Login / Signup screen ===== */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  border-radius: 16px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-card h1 {
+  margin: 0;
+  font-size: 26px;
+  text-align: center;
+}
+
+.auth-sub {
+  margin: 0 0 6px;
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+}
+
+.auth-card input {
+  padding: 13px 14px;
+  background: #1f1f1f;
+  border: 1px solid #444;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #888;
+}
+
+.auth-submit {
+  padding: 13px;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  background: #3a2020;
+  color: #ff8a8a;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.auth-switch {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: #999;
+}
+
+.auth-switch span {
+  color: #6cb6ff;
+  cursor: pointer;
+}
+
+[data-theme='light'] .auth-card {
+  background: #f6f6f6;
+  border-color: #ddd;
+}
+
+[data-theme='light'] .auth-card input {
+  background: #fff;
+  border-color: #ccc;
+}
+
+[data-theme='light'] .auth-submit {
+  background: #222;
+  color: #fff;
+}
+
+/* ===== Image upload ===== */
+
+/* + (attach) button: darker round button instead of the white send style */
+.input-area .attach-btn {
+  background: transparent;
+  color: #ddd;
+  font-size: 26px;
+  margin-right: 4px;
+  align-self: center;
+}
+
+.input-area .attach-btn:hover:not(:disabled) {
+  background: #404040;
+}
+
+/* Preview of the selected image above the input box */
+.image-preview {
+  position: relative;
+  width: 90%;
+  max-width: 800px;
+  margin: 10px auto 0;
+}
+
+.image-preview img {
+  display: block;
+  height: 90px;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #555;
+}
+
+/* Small x button to remove the selected image */
+.image-preview button {
+  position: absolute;
+  top: -8px;
+  left: 76px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: #eee;
+  color: #000;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Image inside the user's message bubble */
+.msg-image {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+}
+
+/* Light theme */
+[data-theme='light'] .input-area .attach-btn {
+  background: transparent;
+  color: #333;
+}
+
+[data-theme='light'] .input-area .attach-btn:hover:not(:disabled) {
+  background: #e2e2e2;
+}
+
+[data-theme='light'] .image-preview img {
+  border-color: #ccc;
+}
+
+[data-theme='light'] .image-preview button {
+  background: #222;
+  color: #fff;
+}
+
+/* ===== Voice input ===== */
+
+/* Mic button: transparent round button like the + button */
+.input-area .mic-btn {
+  background: transparent;
+  color: #ddd;
+  font-size: 20px;
+  margin-right: 6px;
+  align-self: center;
+}
+
+.input-area .mic-btn:hover:not(:disabled) {
+  background: #404040;
+}
+
+/* While listening: red background with a pulsing ring */
+.input-area .mic-btn.listening {
+  background: #e5484d;
+  color: #fff;
+  animation: mic-pulse 1.2s infinite;
+}
+
+@keyframes mic-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(229, 72, 77, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 72, 77, 0);
+  }
+}
+
+/* Light theme */
+[data-theme='light'] .input-area .mic-btn {
+  background: transparent;
+  color: #333;
+}
+
+[data-theme='light'] .input-area .mic-btn:hover:not(:disabled) {
+  background: #e2e2e2;
+}
+
+[data-theme='light'] .input-area .mic-btn.listening {
+  background: #e5484d;
+  color: #fff;
+}
+
+/* ===== Like / Dislike ===== */
+
+/* Emoji buttons: slightly dim until they are used */
+.msg-actions .copy-btn {
+  font-size: 13px;
+}
+
+/* A pressed like or dislike button gets a colored background */
+.msg-actions .copy-btn.active-fb {
+  background: #3a3a3a;
+  box-shadow: inset 0 0 0 1px #777;
+  opacity: 1;
+}
+
+/* Light theme */
+[data-theme='light'] .msg-actions .copy-btn.active-fb {
+  background: #e2e2e2;
+  box-shadow: inset 0 0 0 1px #aaa;
+}
